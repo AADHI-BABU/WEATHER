@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Weather</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="hero" id="hero" data-c="part">
+    <div class="bar">
+      <div class="sbox">
+        <input class="search" id="q" type="search" placeholder="Search city" aria-label="Search city" autocomplete="off">
+        <div class="sugg" id="sugg" hidden></div>
+      </div>
+      <button class="ib" id="loc" aria-label="Use my location" title="Use my location">📍</button>
+      <button class="ib" id="unit" aria-label="Switch between Celsius and Fahrenheit">°C</button>
+      <button class="ib" id="theme" aria-label="Switch light or dark theme" title="Light or dark theme">🌓</button>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Saved cities"></div>
+    <div class="now" id="now" aria-live="polite"></div>
+  </header>
+  <div class="content">
+    <div class="alert" id="alert" hidden></div>
+    <section class="s-hours">
+      <h2>Next 24 hours</h2>
+      <div class="hours" id="hours"></div>
+      <div class="tabs"><button class="tab" data-m="t" aria-pressed="true">Temperature</button><button class="tab" data-m="r" aria-pressed="false">Rain chance</button></div>
+      <div class="chart" id="chart"></div>
+    </section>
+    <section class="s-days"><h2>7-day forecast</h2><div id="days"></div></section>
+    <div class="grid" id="grid"></div>
+    <section class="s-aqi"><h2>Air quality (US AQI)</h2><div id="aqi"></div></section>
+    <section class="sun"><h2>Sun and moon</h2><div id="sun"></div></section>
+    <section class="s-radar">
+      <h2>Weather radar</h2>
+      <div id="map" role="region" aria-label="Rain radar map"></div>
+      <div class="rc"><button id="play" data-on="false">Play</button><input type="range" id="slider" min="0" max="0" value="0" aria-label="Radar time"><span id="rtime"></span></div>
+      <p class="small">Shows the last 2 hours of rain. Stronger colours mean heavier rain. Zoom in or out to explore.</p>
+    </section>
+  </div>
+  <p class="note"><span id="upd"></span> <button class="lnk" id="refresh">Refresh</button></p>
+  <p class="note">Weather and air quality: <a href="https://open-meteo.com/">Open-Meteo</a>. Radar: <a href="https://www.rainviewer.com/">RainViewer</a>. Map: OpenStreetMap contributors.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
